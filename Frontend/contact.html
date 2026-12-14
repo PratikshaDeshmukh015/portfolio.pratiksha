@@ -1,0 +1,120 @@
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Pratiksha Deshmukh</title>
+  <meta name="description" content="Contact Pratiksha Deshmukh — Full Stack Java Developer. Send a message via the Spring Boot REST API contact form." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-mark">PD</span>
+        <span>Pratiksha<span class="gradient-text">.dev</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link" href="skills.html">Skills</a>
+        <a class="nav-link" href="projects.html">Projects</a>
+        <a class="nav-link" href="index.html#education">Education</a>
+        <a class="nav-link active" href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i data-lucide="sun" aria-hidden="true"></i></button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><i data-lucide="menu" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="index.html#about">About</a>
+    <a class="nav-link" href="skills.html">Skills</a>
+    <a class="nav-link" href="projects.html">Projects</a>
+    <a class="nav-link" href="index.html#education">Education</a>
+    <a class="nav-link active" href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal in-view">
+          <span class="section-eyebrow"><i data-lucide="send" aria-hidden="true"></i> Contact</span>
+          <h1 class="section-title">Let's connect for <span class="gradient-text">engineering opportunities</span>.</h1>
+          <p class="section-subtitle">Send a message directly through the Spring Boot REST API contact endpoint or connect via my profiles.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal in-view">
+            <div id="contact-info-list" class="contact-info-list"></div>
+          </div>
+
+          <form id="contact-form" class="glass-card contact-form-card reveal in-view" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="e.g. Recruiter Name" autocomplete="name" />
+                <span class="field-error" data-error-for="fullName"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" required placeholder="you@company.com" autocomplete="email" />
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+
+              
+
+              <div class="form-field full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required placeholder="Share role details, interview availability, or project feedback..."></textarea>
+                <span class="field-error" data-error-for="message"></span>
+              </div>
+            </div>
+
+            <button id="contact-submit-btn" type="submit" class="btn btn-primary" style="width: 100%;">
+              <i data-lucide="send" aria-hidden="true"></i>
+              Send Message
+            </button>
+
+            <div id="form-feedback" class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Pratiksha Deshmukh · Full Stack Java Developer</span>
+      <div class="footer-links">
+        <a href="index.html">Full Portfolio</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html> 

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Pratiksha Deshmukh</title>
+  <meta name="description" content="Featured projects by Pratiksha Deshmukh: Farm House Booking System, Blood Bank Management System, and Spam Email Detection System." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-mark">PD</span>
+        <span>Pratiksha<span class="gradient-text">.dev</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link" href="skills.html">Skills</a>
+        <a class="nav-link active" href="projects.html">Projects</a>
+        <a class="nav-link" href="index.html#education">Education</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i data-lucide="sun" aria-hidden="true"></i></button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><i data-lucide="menu" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="index.html#about">About</a>
+    <a class="nav-link" href="skills.html">Skills</a>
+    <a class="nav-link active" href="projects.html">Projects</a>
+    <a class="nav-link" href="index.html#education">Education</a>
+    <a class="nav-link" href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal in-view">
+          <span class="section-eyebrow"><i data-lucide="layers" aria-hidden="true"></i> Featured Projects</span>
+          <h1 class="section-title">Selected engineering <span class="gradient-text">projects</span>.</h1>
+          <p class="section-subtitle">Full-stack Java, web, and machine learning applications built with clean architecture and real problem solving.</p>
+        </div>
+
+        <div id="projects-filter-bar" class="filter-bar reveal in-view" role="tablist" aria-label="Filter projects by domain">
+          <button type="button" class="filter-pill active" data-project-filter="all">All Projects</button>
+          <button type="button" class="filter-pill" data-project-filter="fullstack">Full Stack (React + Spring Boot)</button>
+          <button type="button" class="filter-pill" data-project-filter="backend">Backend &amp; Web</button>
+          <button type="button" class="filter-pill" data-project-filter="ml">Python &amp; Machine Learning</button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Pratiksha Deshmukh · Full Stack Java Developer</span>
+      <div class="footer-links">
+        <a href="index.html">Full Portfolio</a>
+        <a href="skills.html">Skills</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

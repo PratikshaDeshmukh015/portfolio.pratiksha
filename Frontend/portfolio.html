@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratiksha Deshmukh | Full Stack Java Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Pratiksha Deshmukh — Full Stack Java Developer skilled in Java, Spring Boot, Hibernate/JPA, React.js, Tailwind CSS, and MySQL." />
+  <meta name="keywords" content="Pratiksha Deshmukh, Full Stack Java Developer, Spring Boot, React.js, MySQL, Portfolio, Software Engineer" />
+  <meta property="og:title" content="Pratiksha Deshmukh | Full Stack Java Developer" />
+  <meta property="og:description" content="Explore Java, Spring Boot, React.js, and Machine Learning projects by Pratiksha Deshmukh." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="#home" aria-label="Pratiksha Deshmukh Home">
+        <span class="brand-mark">PD</span>
+        <span>Pratiksha<span class="gradient-text">.dev</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#education">Education</a>
+        <a class="nav-link" href="#achievements">Achievements</a>
+        <a class="nav-link" href="#resume">Resume</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme">
+          <i data-lucide="sun" aria-hidden="true"></i>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a class="nav-link" href="#home">Home</a>
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#skills">Skills</a>
+    <a class="nav-link" href="#projects">Projects</a>
+    <a class="nav-link" href="#education">Education</a>
+    <a class="nav-link" href="#achievements">Achievements</a>
+    <a class="nav-link" href="#resume">Resume</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- 01. HERO -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="reveal in-view">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Java, Backend &amp; Full Stack Roles</span>
+          </div>
+
+          <p class="hero-greeting">Hi, I'm</p>
+          <h1 class="hero-title">Pratiksha <span class="gradient-text">Deshmukh</span></h1>
+
+          <div class="hero-role-line" aria-live="polite">
+            <span id="typed-role" class="typed-role">Full Stack Java Developer</span>
+            <span class="typed-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-tagline">Passionate about building scalable web applications.</p>
+          <p class="hero-description">
+            Computer Science and Engineering graduate focused on designing clean Spring Boot REST APIs, relational MySQL architectures, and responsive web applications.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" data-download-resume>
+              <i data-lucide="download" aria-hidden="true"></i>
+              Download Resume
+            </button>
+            <a class="btn btn-secondary" href="#projects">
+              <i data-lucide="folder-git-2" aria-hidden="true"></i>
+              View Projects
+            </a>
+          </div>
+
+          <div id="hero-socials" class="hero-socials"></div>
+        </div>
+
+        <div class="profile-stage reveal in-view">
+          <div class="avatar-ring">
+            <div id="avatar-stage-content" class="avatar-inner"></div>
+          </div>
+
+          <div class="glass-card hero-mini-card">
+            <div>
+              <strong>B.Tech Computer Science</strong>
+              <span>Dr.Babasaheb Ambedkar &amp; Technology University Lonere  </span>
+            </div>
+            <span class="grade-badge">8 CGPA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. ABOUT ME -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i data-lucide="user-check" aria-hidden="true"></i> 02 / About Me</span>
+          <h2 class="section-title">Engineering reliable systems from <span class="gradient-text">database to browser</span>.</h2>
+          <p class="section-subtitle">Focused on backend correctness, maintainable architecture, and intuitive full-stack experiences.</p>
+        </div>
+
+        
+<div class="about-grid">
+  <article class="glass-card about-card reveal">
+    <p>
+      I am a Computer Science and Engineering graduate with a Bachelor of Technology (B.Tech) degree from Symbiosis Skills and Professional University. I am passionate about software development, problem-solving, and building practical applications that solve real-world problems.
+    </p>
+
+    <p>
+      My technical skills include Java, Spring Boot, Spring MVC, Hibernate, JPA, REST APIs, and MySQL for backend development. I also have experience with frontend technologies such as React.js, HTML5, CSS3, JavaScript, and Tailwind CSS.
+    </p>
+
+    <p>
+      I enjoy developing full-stack applications, designing efficient database structures, and solving real-world challenges. I am continuously learning new technologies and looking for opportunities to grow as a software developer while contributing to innovative projects.
+    </p>
+  </article>
+</div>
+
+          <div class="highlights-grid reveal">
+            <div class="glass-card highlight-card">
+              <div class="highlight-value">8 / 10</div>
+              <div class="highlight-label">B.Tech CSE Academic CGPA</div>
+            </div>
+            <div class="glass-card highlight-card">
+              <div class="highlight-value">03</div>
+              <div class="highlight-label">Full-Stack &amp; ML Projects</div>
+            </div>
+            <div class="glass-card highlight-card">
+              <div class="highlight-value">Spring + React</div>
+              <div class="highlight-label">Core Application Stack</div>
+            </div>
+            <div class="glass-card highlight-card">
+              <div class="highlight-value">MySQL</div>
+              <div class="highlight-label">Relational Persistence</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. TECHNICAL SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i data-lucide="cpu" aria-hidden="true"></i> 03 / Technical Skills</span>
+          <h2 class="section-title">A practical <span class="gradient-text">full-stack Java toolkit</span>.</h2>
+          <p class="section-subtitle">Categorized technologies across programming languages, frontend, backend services, databases, and developer tooling.</p>
+        </div>
+
+        <div id="skills-filter-bar" class="filter-bar reveal" role="tablist" aria-label="Filter skills by category"></div>
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04. FEATURED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i data-lucide="layers" aria-hidden="true"></i> 04 / Featured Projects</span>
+          <h2 class="section-title">Selected engineering <span class="gradient-text">projects</span>.</h2>
+          <p class="section-subtitle">Built to demonstrate full-stack architecture, REST API validation, database modeling, and applied machine learning.</p>
+        </div>
+
+        <div id="projects-filter-bar" class="filter-bar reveal" role="tablist" aria-label="Filter projects by domain">
+          <button type="button" class="filter-pill active" data-project-filter="all">All Projects</button>
+          <button type="button" class="filter-pill" data-project-filter="fullstack">Full Stack (React + Spring Boot)</button>
+          <button type="button" class="filter-pill" data-project-filter="backend">Backend &amp; Web</button>
+          <button type="button" class="filter-pill" data-project-filter="ml">Python &amp; Machine Learning</button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 05. EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i data-lucide="graduation-cap" aria-hidden="true"></i> 05 / Education</span>
+          <h2 class="section-title">Academic <span class="gradient-text">foundation</span>.</h2>
+          <p class="section-subtitle">Computer Science and Engineering background supporting scalable software development.</p>
+        </div>
+
+        <div class="timeline reveal">
+          <article class="glass-card timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-meta">
+              <span id="edu-passing-year" class="timeline-badge"><i data-lucide="calendar" aria-hidden="true"></i> Passing Year: Add in config.js</span>
+              <span class="grade-badge">CGPA: 8.3 / 10</span>
+            </div>
+            <h3>Bachelor of Technology (B.Tech) — Computer Science and Engineering</h3>
+            <p class="timeline-org">Symbiosis Skills and Professional University</p>
+            <ul class="timeline-list">
+              <li>Core focus on Object-Oriented Programming in Java, Data Structures, Database Management Systems (MySQL), and Web Engineering.</li>
+              <li>Applied backend and full-stack coursework to build the Farm House Booking System, Blood Bank Management System, and Spam Email Detection System.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. EXPERIENCE & ACHIEVEMENTS -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i data-lucide="award" aria-hidden="true"></i> 06 / Experience &amp; Achievements</span>
+          <h2 class="section-title">Milestones &amp; <span class="gradient-text">verified credentials</span>.</h2>
+          <p class="section-subtitle">Structured slots for internships, certifications, workshops, college technical events, and academic achievements—with zero fabricated claims.</p>
+        </div>
+
+        <div id="achievement-tabs" class="filter-bar reveal" role="tablist" aria-label="Filter experience and achievements">
+          <button type="button" class="filter-pill active" data-ach-tab="all">All</button>
+          <button type="button" class="filter-pill" data-ach-tab="achievements">Academic Achievements</button>
+          <button type="button" class="filter-pill" data-ach-tab="internships">Internships</button>
+          <button type="button" class="filter-pill" data-ach-tab="certifications">Certifications</button>
+          <button type="button" class="filter-pill" data-ach-tab="workshops">Workshops &amp; Training</button>
+          <button type="button" class="filter-pill" data-ach-tab="events">College Technical Events</button>
+        </div>
+
+        <div id="achievements-grid" class="achievements-grid"></div>
+      </div>
+    </section>
+
+    <!-- 07. RESUME SECTION -->
+    <section id="resume" class="section">
+      <div class="container">
+        <div class="glass-card resume-panel reveal">
+          <div>
+            <span class="section-eyebrow"><i data-lucide="file-text" aria-hidden="true"></i> 07 / Resume</span>
+            <h2 class="section-title">Recruiter-ready <span class="gradient-text">resume</span>.</h2>
+            <p class="section-subtitle" style="margin-bottom: 22px;">
+              Preview a clean, single-page summary of my skills, education, and projects, or export/download a PDF copy directly.
+            </p>
+            <div class="hero-cta-row" style="margin-bottom: 0;">
+              <button type="button" class="btn btn-primary" data-download-resume>
+                <i data-lucide="download" aria-hidden="true"></i>
+                Download Resume PDF
+              </button>
+              <button type="button" class="btn btn-secondary" data-open-resume>
+                <i data-lucide="eye" aria-hidden="true"></i>
+                View Resume
+              </button>
+            </div>
+          </div>
+
+          <div class="resume-preview-box">
+            <div class="resume-preview-head">
+              <div>
+                <h4>Pratiksha Deshmukh</h4>
+                <span style="color: var(--cyan); font-weight: 600;">Full Stack Java Developer</span>
+              </div>
+              <span class="grade-badge">8.3 CGPA</span>
+            </div>
+            <div class="resume-preview-list">
+              <div><strong>Education:</strong> B.Tech CSE, Symbiosis Skills and Professional University</div>
+              <div><strong>Backend:</strong> Core Java, Advanced Java, Spring Boot, Spring MVC, REST APIs, Hibernate/JPA</div>
+              <div><strong>Frontend &amp; DB:</strong> React.js, JavaScript, HTML5, CSS3, Tailwind CSS, MySQL</div>
+              <div><strong>Projects:</strong> Farm House Booking System · Blood Bank Management System · Spam Email Detection System</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><i data-lucide="send" aria-hidden="true"></i> 08 / Contact</span>
+          <h2 class="section-title">Let's connect for <span class="gradient-text">engineering opportunities</span>.</h2>
+          <p class="section-subtitle">Send a message directly through the Spring Boot REST API contact endpoint or connect via my profiles.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <div id="contact-info-list" class="contact-info-list"></div>
+          </div>
+
+          <form id="contact-form" class="glass-card contact-form-card reveal" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="e.g. Recruiter Name" autocomplete="name" />
+                <span class="field-error" data-error-for="fullName"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" required placeholder="you@company.com" autocomplete="email" />
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+
+              <div class="form-field full">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" required placeholder="Java Developer Opportunity / Project Inquiry" />
+                <span class="field-error" data-error-for="subject"></span>
+              </div>
+
+              <div class="form-field full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required placeholder="Share role details, interview availability, or project feedback..."></textarea>
+                <span class="field-error" data-error-for="message"></span>
+              </div>
+            </div>
+
+            <button id="contact-submit-btn" type="submit" class="btn btn-primary" style="width: 100%;">
+              <i data-lucide="send" aria-hidden="true"></i>
+              Send Message
+            </button>
+
+            <div id="form-feedback" class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Pratiksha Deshmukh · Full Stack Java Developer</span>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Recruiter-Friendly Resume Modal -->
+  <div id="resume-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" aria-hidden="true">
+    <div class="resume-modal">
+      <div class="modal-toolbar no-print">
+        <strong id="resume-modal-title">Resume Preview — Pratiksha Deshmukh</strong>
+        <div style="display: flex; gap: 10px;">
+          <button id="print-resume-btn" type="button" class="btn btn-sm btn-primary">
+            <i data-lucide="printer" aria-hidden="true"></i>
+            Save / Print PDF
+          </button>
+          <button id="close-resume-modal" type="button" class="btn btn-sm btn-secondary" style="color: #0f172a; border-color: #cbd5e1; background: #f8fafc;">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="resume-sheet">
+        <h2>Pratiksha Deshmukh</h2>
+        <div class="resume-sheet-sub">Full Stack Java Developer · Java | Spring Boot | React.js | MySQL</div>
+        <p id="resume-contact-line" style="margin: 0; color: #475569; font-size: 0.9rem;">
+          B.Tech Computer Science and Engineering · Symbiosis Skills and Professional University · CGPA: 8.3 / 10
+        </p>
+
+        <div class="resume-sheet-section">
+          <h3>Education</h3>
+          <strong>Bachelor of Technology (B.Tech) — Computer Science and Engineering</strong>
+          <div>Symbiosis Skills and Professional University · CGPA: 8.3 / 10</div>
+        </div>
+
+        <div class="resume-sheet-section">
+          <h3>Technical Skills</h3>
+          <ul>
+            <li><strong>Languages:</strong> Java, Python, JavaScript, SQL</li>
+            <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript, React.js, Tailwind CSS</li>
+            <li><strong>Backend:</strong> Core Java, Advanced Java, Spring Boot, Spring MVC, REST APIs, Hibernate / JPA</li>
+            <li><strong>Database &amp; Tools:</strong> MySQL, Git, GitHub, VS Code, IntelliJ IDEA, Postman, Maven</li>
+          </ul>
+        </div>
+
+        <div class="resume-sheet-section">
+          <h3>Featured Projects</h3>
+          <p style="margin: 6px 0 2px;"><strong>Farm House Booking System</strong> (React.js, Spring Boot, MySQL)</p>
+          <ul>
+            <li>Built online farmhouse reservation workflows with date-based availability verification.</li>
+            <li>Implemented conflict checks to prevent multiple bookings for the same date/time slot, along with user authentication, admin management, discounts, and payment handling.</li>
+          </ul>
+
+          <p style="margin: 12px 0 2px;"><strong>Blood Bank Management System</strong> (HTML5, CSS3, JavaScript, Spring Boot, MySQL)</p>
+          <ul>
+            <li>Developed donor registration, blood request management, blood group filtering, and donor search functionality.</li>
+          </ul>
+
+          <p style="margin: 12px 0 2px;"><strong>Spam Email Detection System</strong> (Python, Machine Learning, Streamlit)</p>
+          <ul>
+            <li>Implemented TF-IDF feature extraction and Multinomial Naive Bayes classification to detect spam vs. legitimate emails.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
