@@ -1278,7 +1278,6 @@ body.light-mode .category-tag {
   position: relative;
 }
 
-<<<<<<< HEAD
 .resume-drive-preview {
   display: none;
   width: 100%;
@@ -1288,16 +1287,13 @@ body.light-mode .category-tag {
   border-radius: 8px;
 }
 
-.resume-modal.has-drive-preview .resume-drive-preview {
+#resume-modal.has-drive-preview .resume-drive-preview {
   display: block;
 }
 
-.resume-modal.has-drive-preview .resume-sheet {
+#resume-modal.has-drive-preview .resume-sheet {
   display: none;
 }
-
-=======
->>>>>>> d64cca5f59f0473610505f6e17e5bfd8e753df5a
 .modal-toolbar {
   display: flex;
   justify-content: space-between;

@@ -30,11 +30,7 @@ Portfolio/
 
 All configurable personal details are intentionally kept in `config.js` (no fabricated links or certificates):
 - `profile.photoUrl`: Add your photo path (e.g. `"assets/profile.jpg"`)
-<<<<<<< HEAD
 - `profile.resumePdfUrl`: Set this to a PDF URL or Google Drive share link. **Download Resume** opens the preview with a download button; if left empty, it opens the print-ready Resume modal and triggers Print-to-PDF.
-=======
-- `profile.resumePdfUrl`: Add your resume PDF path (e.g. `"assets/Pratiksha_Deshmukh_Resume.pdf"`). If left empty, **Download Resume** opens the print-ready Resume modal and triggers Print-to-PDF.
->>>>>>> d64cca5f59f0473610505f6e17e5bfd8e753df5a
 - `contact.email`, `contact.linkedin`, `contact.github`, `contact.location`
 - `contact.apiBaseUrl`: Set to `"http://localhost:8080"` locally or your Render backend URL in production
 - `projects[*].githubUrl`, `projects[*].liveUrl`, `projects[*].screenshotUrl`
@@ -108,10 +104,3 @@ API endpoints:
    - `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`
    - `ALLOWED_ORIGINS=https://your-portfolio.vercel.app`
    - `MAIL_ENABLED`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_TO`
-<<<<<<< HEAD
-
-
-Backend run cmd
-   mvn spring-boot:run
-=======
->>>>>>> d64cca5f59f0473610505f6e17e5bfd8e753df5a
