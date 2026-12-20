@@ -22,15 +22,15 @@ window.PORTFOLIO_CONFIG = {
       "Computer Science and Engineering graduate focused on designing clean Spring Boot REST APIs, relational MySQL architectures, and responsive web interfaces.",
     availability: "Open to Software Engineer / Java Developer Roles",
     photoUrl: "", // e.g. "assets/profile.jpg"
-    resumePdfUrl: "" // e.g. "assets/Pratiksha_Deshmukh_Resume.pdf"
+    resumePdfUrl: "https://drive.google.com/file/d/13Qz6y7Ia8bHmUUls2Y8aHpNSKIVQJvq_/view?usp=drive_link"
   },
 
   contact: {
-    email: "", // e.g. "pratiksha.deshmukh@gmail.com"
-    linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
-    github: "", // e.g. "https://github.com/your-username"
+    email: "pratikshadeshmukh458@gmail.com",
+    linkedin: "https://www.linkedin.com/in/pratiksha-deshmukh15/",
+    github: "https://github.com/PratikshaDeshmukh015",
     location: "", // e.g. "Pune, Maharashtra, India"
-    apiBaseUrl: "http://localhost:8080" // Replace with your Render backend URL in production
+    formEndpoint: "https://formsubmit.co/ajax/pratikshadeshmukh458@gmail.com"
   },
 
   about: {

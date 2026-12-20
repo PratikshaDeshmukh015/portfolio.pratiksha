@@ -295,7 +295,7 @@
         <div class="section-header reveal">
           <span class="section-eyebrow"><i data-lucide="send" aria-hidden="true"></i> 08 / Contact</span>
           <h2 class="section-title">Let's connect for <span class="gradient-text">engineering opportunities</span>.</h2>
-          <p class="section-subtitle">Send a message directly through the Spring Boot REST API contact endpoint or connect via my profiles.</p>
+          <p class="section-subtitle">Send a message directly through the contact form or connect via my profiles.</p>
         </div>
 
         <div class="contact-grid">
@@ -369,11 +369,17 @@
             <i data-lucide="printer" aria-hidden="true"></i>
             Save / Print PDF
           </button>
+          <a id="download-resume-link" class="btn btn-sm btn-primary" hidden>
+            <i data-lucide="download" aria-hidden="true"></i>
+            Download Resume
+          </a>
           <button id="close-resume-modal" type="button" class="btn btn-sm btn-secondary" style="color: #0f172a; border-color: #cbd5e1; background: #f8fafc;">
             Close
           </button>
         </div>
       </div>
+
+      <iframe id="resume-drive-preview" class="resume-drive-preview" title="Resume PDF preview"></iframe>
 
       <div class="resume-sheet">
         <h2>Pratiksha Deshmukh</h2>

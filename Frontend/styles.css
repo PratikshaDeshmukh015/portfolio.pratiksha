@@ -1278,6 +1278,23 @@ body.light-mode .category-tag {
   position: relative;
 }
 
+.resume-drive-preview {
+  display: none;
+  width: 100%;
+  height: min(68vh, 760px);
+  min-height: 420px;
+  border: 0;
+  border-radius: 8px;
+}
+
+.resume-modal.has-drive-preview .resume-drive-preview {
+  display: block;
+}
+
+.resume-modal.has-drive-preview .resume-sheet {
+  display: none;
+}
+
 .modal-toolbar {
   display: flex;
   justify-content: space-between;

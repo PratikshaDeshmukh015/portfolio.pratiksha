@@ -2,7 +2,7 @@
  * Portfolio Interactive Controller
  * Hydrates verified profile data from window.PORTFOLIO_CONFIG, manages theme,
  * scroll indicators, active section highlighting, filters, resume modal/PDF,
- * and Spring Boot REST API contact form submission.
+ * and client-side JavaScript contact form handling.
  */
 (function () {
   const cfg = window.PORTFOLIO_CONFIG || {};
@@ -468,6 +468,26 @@
   const downloadResumeBtns = document.querySelectorAll("[data-download-resume]");
   const closeResumeBtn = document.getElementById("close-resume-modal");
   const printResumeBtn = document.getElementById("print-resume-btn");
+  const resumeDrivePreview = document.getElementById("resume-drive-preview");
+  const downloadResumeLink = document.getElementById("download-resume-link");
+  const resumePdfUrl = cfg.profile?.resumePdfUrl?.trim();
+
+  if (resumePdfUrl && resumeDrivePreview && downloadResumeLink) {
+    const driveFileId = resumePdfUrl.match(/\/file\/d\/([^/?]+)/)?.[1]
+      || new URL(resumePdfUrl, window.location.href).searchParams.get("id");
+    const previewUrl = driveFileId
+      ? `https://drive.google.com/file/d/${encodeURIComponent(driveFileId)}/preview`
+      : resumePdfUrl;
+    const downloadUrl = driveFileId
+      ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveFileId)}`
+      : resumePdfUrl;
+
+    resumeDrivePreview.src = previewUrl;
+    downloadResumeLink.href = downloadUrl;
+    downloadResumeLink.hidden = false;
+    resumeModal?.classList.add("has-drive-preview");
+    if (printResumeBtn) printResumeBtn.hidden = true;
+  }
 
   const openResumeModal = () => {
     if (!resumeModal) return;
@@ -496,14 +516,8 @@
   });
 
   const handleDownloadResume = () => {
-    const pdfUrl = cfg.profile?.resumePdfUrl;
-    if (pdfUrl && pdfUrl.trim() !== "") {
-      const link = document.createElement("a");
-      link.href = pdfUrl;
-      link.download = "Pratiksha_Deshmukh_Resume.pdf";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+    if (resumePdfUrl) {
+      window.open(resumePdfUrl, "_blank", "noopener,noreferrer");
       return;
     }
     openResumeModal();
@@ -514,7 +528,7 @@
   printResumeBtn?.addEventListener("click", () => window.print());
 
   // -------------------------------------------------------------------------
-  // 9. Contact Info Hydration & Spring Boot REST API Form Submission
+  // 9. Contact Info Hydration & JavaScript Contact Form Handling
   // -------------------------------------------------------------------------
   const hydrateContactInfo = () => {
     const infoList = document.getElementById("contact-info-list");
@@ -595,7 +609,8 @@
 
       const fullName = contactForm.fullName.value.trim();
       const email = contactForm.email.value.trim();
-      const subject = contactForm.subject.value.trim();
+      const subjectInput = contactForm.elements.namedItem("subject");
+      const subject = subjectInput ? subjectInput.value.trim() : "";
       const message = contactForm.message.value.trim();
 
       let valid = true;
@@ -607,7 +622,7 @@
         setFieldError("email", "Please enter a valid email address.");
         valid = false;
       }
-      if (subject.length < 3) {
+      if (subjectInput && subject.length < 3) {
         setFieldError("subject", "Please enter a subject (at least 3 characters).");
         valid = false;
       }
@@ -618,41 +633,62 @@
 
       if (!valid) return;
 
-      const apiBase = (cfg.contact?.apiBaseUrl || "http://localhost:8080").replace(/\/$/, "");
+      const formEndpoint = (cfg.contact?.formEndpoint || "").trim();
       const originalBtnHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<i data-lucide="loader-2" aria-hidden="true"></i> Sending...';
       if (window.lucide) window.lucide.createIcons();
 
       try {
-        const res = await fetch(`${apiBase}/api/contact`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ fullName, email, subject, message })
-        });
+        const payload = {
+          name: fullName,
+          email,
+          _replyto: email,
+          _subject: subject || `New Portfolio Message from ${fullName}`,
+          ...(subject ? { subject } : {}),
+          message
+        };
 
-        const data = await res.json().catch(() => ({}));
+        if (formEndpoint) {
+          const res = await fetch(formEndpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
 
-        if (!res.ok) {
-          if (data.fieldErrors && typeof data.fieldErrors === "object") {
-            Object.entries(data.fieldErrors).forEach(([field, msg]) => setFieldError(field, msg));
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === false || data.success === "false") {
+            throw new Error(data.message || "Unable to send your message right now.");
           }
-          throw new Error(data.message || "Unable to send your message right now.");
+
+          if (feedback) {
+            feedback.className = "form-feedback success";
+            feedback.textContent = `Thank you, ${fullName}! Your message has been sent.`;
+          }
+        } else {
+          const storageKey = "portfolio-contact-messages";
+          try {
+            const existing = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            existing.push({ ...payload, submittedAt: new Date().toISOString() });
+            localStorage.setItem(storageKey, JSON.stringify(existing));
+          } catch (_) {
+            // Ignore storage errors in restricted browsing modes
+          }
+
+          if (feedback) {
+            feedback.className = "form-feedback success";
+            feedback.textContent = `Thank you, ${fullName}! Your message has been submitted.`;
+          }
         }
 
-        if (feedback) {
-          feedback.className = "form-feedback success";
-          feedback.textContent =
-            data.message || "Thank you! Your message has been received and saved.";
-        }
         contactForm.reset();
       } catch (err) {
         if (feedback) {
           feedback.className = "form-feedback error";
-          const isNetworkErr = err.name === "TypeError";
-          feedback.textContent = isNetworkErr
-            ? `Could not reach the Spring Boot API at ${apiBase}/api/contact. Start the backend server (mvn spring-boot:run) or update apiBaseUrl in config.js.`
-            : err.message;
+          feedback.textContent = err.message || "Unable to send your message right now.";
         }
       } finally {
         submitBtn.disabled = false;
