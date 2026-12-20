@@ -1278,6 +1278,7 @@ body.light-mode .category-tag {
   position: relative;
 }
 
+<<<<<<< HEAD
 .resume-drive-preview {
   display: none;
   width: 100%;
@@ -1295,6 +1296,8 @@ body.light-mode .category-tag {
   display: none;
 }
 
+=======
+>>>>>>> d64cca5f59f0473610505f6e17e5bfd8e753df5a
 .modal-toolbar {
   display: flex;
   justify-content: space-between;
