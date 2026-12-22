@@ -185,9 +185,7 @@
 
     const avatarBox = document.getElementById("avatar-stage-content");
     if (avatarBox) {
-      if (cfg.profile?.photoUrl) {
-        avatarBox.innerHTML = `<img class="avatar-photo" src="${escapeHtml(cfg.profile.photoUrl)}" alt="${escapeHtml(cfg.profile.name)}" />`;
-      } else {
+      const renderMonogram = () => {
         avatarBox.innerHTML = `
           <div class="avatar-monogram">${escapeHtml(cfg.profile?.initials || "PD")}</div>
           <div class="avatar-caption">${escapeHtml(cfg.profile?.name || "Pratiksha Deshmukh")}</div>
@@ -199,6 +197,37 @@
             <span class="chip">MySQL</span>
           </div>
         `;
+      };
+
+      const rawPhotoUrl = cfg.profile?.photoUrl?.trim();
+      if (rawPhotoUrl) {
+        const driveMatch = rawPhotoUrl.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]+)/);
+        const candidates = driveMatch
+          ? [
+              `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`,
+              `https://lh3.googleusercontent.com/d/${driveMatch[1]}`
+            ]
+          : [rawPhotoUrl];
+
+        const img = document.createElement("img");
+        img.className = "avatar-photo";
+        img.alt = cfg.profile?.name || "Profile photo";
+        img.referrerPolicy = "no-referrer";
+
+        let attempt = 0;
+        img.addEventListener("error", () => {
+          attempt += 1;
+          if (attempt < candidates.length) {
+            img.src = candidates[attempt];
+          } else {
+            renderMonogram();
+          }
+        });
+
+        img.src = candidates[0];
+        avatarBox.replaceChildren(img);
+      } else {
+        renderMonogram();
       }
     }
 
@@ -413,7 +442,9 @@
     certifications: "Technical Certifications",
     workshops: "Workshops & Training",
     events: "College Technical Events",
-    achievements: "Academic Achievements"
+    achievements: "Academic Achievements",
+    credentials: "Academic Credentials",
+    portfolio: "Portfolio"
   };
 
   const renderAchievements = (selected = "all") => {
@@ -426,16 +457,24 @@
       const list = Array.isArray(data[key]) ? data[key] : [];
       if (list.length > 0) {
         list.forEach((item) => {
+          const credentialUrl = item.credentialUrl || item.letterUrl;
+          const credentialLink = credentialUrl
+            ? `<a class="achievement-link" href="${escapeHtml(credentialUrl)}" target="_blank" rel="noopener noreferrer">
+                 <i data-lucide="external-link" aria-hidden="true"></i>
+                 ${escapeHtml(item.linkLabel || (key === "internships" ? "View Letter" : "View Credential"))}
+               </a>`
+            : "";
           cards.push(`
             <article class="glass-card achievement-card reveal in-view">
               <span class="category-tag">${escapeHtml(achievementCategoryLabels[key])}</span>
               <h3>${escapeHtml(item.title)}</h3>
               <span class="achievement-meta">${escapeHtml(item.org || "")}${item.period ? " · " + escapeHtml(item.period) : ""}</span>
               <p>${escapeHtml(item.description || "")}</p>
+              ${credentialLink}
             </article>
           `);
         });
-      } else {
+      } else if (key !== "certifications" && key !== "achievements") {
         cards.push(`
           <article class="glass-card achievement-card is-empty reveal in-view">
             <span class="category-tag">${escapeHtml(achievementCategoryLabels[key])}</span>
@@ -448,6 +487,13 @@
 
     achievementsGrid.innerHTML = cards.join("");
   };
+
+  if (!cfg.experienceAndAchievements.certifications?.length) {
+    achievementTabs?.querySelector('[data-ach-tab="certifications"]')?.remove();
+  }
+  if (!cfg.experienceAndAchievements.achievements?.length) {
+    achievementTabs?.querySelector('[data-ach-tab="achievements"]')?.remove();
+  }
 
   if (achievementTabs && achievementsGrid) {
     achievementTabs.addEventListener("click", (e) => {

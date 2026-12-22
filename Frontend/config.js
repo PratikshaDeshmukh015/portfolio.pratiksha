@@ -21,7 +21,7 @@ window.PORTFOLIO_CONFIG = {
     heroIntro:
       "Computer Science and Engineering graduate focused on designing clean Spring Boot REST APIs, relational MySQL architectures, and responsive web interfaces.",
     availability: "Open to Software Engineer / Java Developer Roles",
-    photoUrl: "", // e.g. "assets/profile.jpg"
+    photoUrl: "https://drive.google.com/thumbnail?id=1Eeiem2HGGR4v1eiqYtmIhaMRcWMTB5Wz&sz=w1000",
     resumePdfUrl: "https://drive.google.com/file/d/13Qz6y7Ia8bHmUUls2Y8aHpNSKIVQJvq_/view?usp=drive_link"
   },
 
@@ -29,7 +29,7 @@ window.PORTFOLIO_CONFIG = {
     email: "pratikshadeshmukh458@gmail.com",
     linkedin: "https://www.linkedin.com/in/pratiksha-deshmukh15/",
     github: "https://github.com/PratikshaDeshmukh015",
-    location: "", // e.g. "Pune, Maharashtra, India"
+    location: "Pune, Maharashtra",
     formEndpoint: "https://formsubmit.co/ajax/pratikshadeshmukh458@gmail.com"
   },
 
@@ -190,26 +190,48 @@ window.PORTFOLIO_CONFIG = {
 
   experienceAndAchievements: {
     internships: [
-      // Add verified internships here, e.g.:
-      // { title: "Java Developer Intern", org: "Company Name", period: "May 2025 – Jul 2025", description: "..." }
+      {
+        title: "Internship Letter",
+        org: "Verified Internship Credential",
+        period: "Internship Record",
+        description: "Official internship letter uploaded to Google Drive.",
+        credentialUrl: "https://drive.google.com/file/d/1dRyfxdc5MdXeUgxqqCOYzNMcMJ6GguNn/view?usp=drive_link"
+      }
     ],
     certifications: [
       // Add verified certifications here, e.g.:
       // { title: "Spring Boot & REST APIs", issuer: "Platform", year: "2025", credentialUrl: "" }
     ],
     workshops: [
-      // Add verified workshops & training here
+      {
+        title: "Training Certificate",
+        org: "Training",
+        period: "Certificate",
+        description: "Training certificate uploaded to Google Drive.",
+        credentialUrl: "https://drive.google.com/file/d/13sOXb3Ukf3_PkjrsW7HNvpp_SzA0p6Y5/view?usp=drive_link"
+      }
     ],
     events: [
       // Add verified college technical events here
     ],
-    achievements: [
+    achievements: [],
+    credentials: [
       {
-        title: "B.Tech CSE Academic Standing — 8.3 / 10 CGPA",
-        org: "Symbiosis Skills and Professional University",
-        period: "Academic Record",
-        description:
-          "Consistent academic performance in Computer Science and Engineering while building full-stack Java and ML projects."
+        title: "Degree Certificate",
+        org: "Academic Credential",
+        period: "B.Tech CSE",
+        description: "Official degree certificate.",
+        credentialUrl: "https://drive.google.com/file/d/1D4S3ilctAcGJJBQ__w-MzWtD67Ohni6J/view?usp=drive_link"
+      }
+    ],
+    portfolio: [
+      {
+        title: "Pratiksha Deshmukh | Full Stack Java Developer Portfolio",
+        org: "Personal Portfolio",
+        period: "Live Website",
+        description: "Explore my projects, skills, and experience.",
+        credentialUrl: "https://portfoliopratiksha.vercel.app/",
+        linkLabel: "Visit Portfolio"
       }
     ]
   }
