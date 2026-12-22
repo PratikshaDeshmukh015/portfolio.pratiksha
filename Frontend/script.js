@@ -458,10 +458,16 @@
       if (list.length > 0) {
         list.forEach((item) => {
           const credentialUrl = item.credentialUrl || item.letterUrl;
+          const driveFileId = credentialUrl?.match(/\/file\/d\/([^/?]+)/)?.[1]
+            || (credentialUrl?.includes("drive.google.com") ? new URL(credentialUrl, window.location.href).searchParams.get("id") : null);
+          const credentialActionUrl = driveFileId
+            ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveFileId)}`
+            : credentialUrl;
+          const isDownloadableCredential = ["internships", "certifications", "workshops", "credentials"].includes(key);
           const credentialLink = credentialUrl
-            ? `<a class="achievement-link" href="${escapeHtml(credentialUrl)}" target="_blank" rel="noopener noreferrer">
-                 <i data-lucide="external-link" aria-hidden="true"></i>
-                 ${escapeHtml(item.linkLabel || (key === "internships" ? "View Letter" : "View Credential"))}
+            ? `<a class="achievement-link" href="${escapeHtml(isDownloadableCredential ? credentialActionUrl : credentialUrl)}" target="_blank" rel="noopener noreferrer">
+                 <i data-lucide="${isDownloadableCredential ? "download" : "external-link"}" aria-hidden="true"></i>
+                 ${escapeHtml(item.linkLabel || (isDownloadableCredential ? (key === "internships" ? "Download Letter" : "Download Credential") : "Visit"))}
                </a>`
             : "";
           cards.push(`
@@ -563,7 +569,12 @@
 
   const handleDownloadResume = () => {
     if (resumePdfUrl) {
-      window.open(resumePdfUrl, "_blank", "noopener,noreferrer");
+      const driveFileId = resumePdfUrl.match(/\/file\/d\/([^/?]+)/)?.[1]
+        || new URL(resumePdfUrl, window.location.href).searchParams.get("id");
+      const downloadUrl = driveFileId
+        ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveFileId)}`
+        : resumePdfUrl;
+      window.open(downloadUrl, "_blank", "noopener,noreferrer");
       return;
     }
     openResumeModal();

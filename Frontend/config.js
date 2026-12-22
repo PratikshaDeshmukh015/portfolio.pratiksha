@@ -21,8 +21,8 @@ window.PORTFOLIO_CONFIG = {
     heroIntro:
       "Computer Science and Engineering graduate focused on designing clean Spring Boot REST APIs, relational MySQL architectures, and responsive web interfaces.",
     availability: "Open to Software Engineer / Java Developer Roles",
-    photoUrl: "https://drive.google.com/thumbnail?id=1Eeiem2HGGR4v1eiqYtmIhaMRcWMTB5Wz&sz=w1000",
-    resumePdfUrl: "https://drive.google.com/file/d/13Qz6y7Ia8bHmUUls2Y8aHpNSKIVQJvq_/view?usp=drive_link"
+    photoUrl: "assets/photo.jpeg",
+    resumePdfUrl: "assets/Pratiksha-Deshmukh-Resume.pdf"
   },
 
   contact: {
@@ -194,8 +194,8 @@ window.PORTFOLIO_CONFIG = {
         title: "Internship Letter",
         org: "Verified Internship Credential",
         period: "Internship Record",
-        description: "Official internship letter uploaded to Google Drive.",
-        credentialUrl: "https://drive.google.com/file/d/1dRyfxdc5MdXeUgxqqCOYzNMcMJ6GguNn/view?usp=drive_link"
+        description: "Official internship completion certificate.",
+        credentialUrl: "assets/DHIPAN_INT_2026_102_INTERNSHIP_COMPLETION_CERTIFICATE_Pratiksha_Deshmukh.pdf"
       }
     ],
     certifications: [
@@ -207,8 +207,8 @@ window.PORTFOLIO_CONFIG = {
         title: "Training Certificate",
         org: "Training",
         period: "Certificate",
-        description: "Training certificate uploaded to Google Drive.",
-        credentialUrl: "https://drive.google.com/file/d/13sOXb3Ukf3_PkjrsW7HNvpp_SzA0p6Y5/view?usp=drive_link"
+        description: "Official training certificate.",
+        credentialUrl: "assets/traningCertificate.jpeg"
       }
     ],
     events: [
@@ -221,7 +221,7 @@ window.PORTFOLIO_CONFIG = {
         org: "Academic Credential",
         period: "B.Tech CSE",
         description: "Official degree certificate.",
-        credentialUrl: "https://drive.google.com/file/d/1D4S3ilctAcGJJBQ__w-MzWtD67Ohni6J/view?usp=drive_link"
+        credentialUrl: "assets/Degree_Certificate.jpeg"
       }
     ],
     portfolio: [
