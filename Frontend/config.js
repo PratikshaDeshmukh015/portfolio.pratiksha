@@ -130,8 +130,8 @@ window.PORTFOLIO_CONFIG = {
       ],
       stack: ["React.js", "Spring Boot", "MySQL", "REST API", "JPA / Hibernate"],
       screenshotUrl: "", // Optional real screenshot path e.g. "assets/farmhouse.png"
-      githubUrl: "", // Add your real GitHub repository URL
-      liveUrl: "", // Add your real deployed Live Demo URL
+      githubUrl: "https://github.com/PratikshaDeshmukh015/farm_house",
+      liveUrl: "https://farmhouse-trips.vercel.app/",
       previewType: "farmhouse"
     },
     {
@@ -149,7 +149,7 @@ window.PORTFOLIO_CONFIG = {
       ],
       stack: ["HTML5", "CSS3", "JavaScript", "Spring Boot", "MySQL"],
       screenshotUrl: "",
-      githubUrl: "",
+      githubUrl: "https://github.com/PratikshaDeshmukh015/BLOOD_BANKSYSTEM",
       liveUrl: "",
       previewType: "bloodbank"
     },
@@ -168,7 +168,7 @@ window.PORTFOLIO_CONFIG = {
       ],
       stack: ["Python", "Scikit-learn", "TF-IDF", "Multinomial Naive Bayes", "Streamlit"],
       screenshotUrl: "",
-      githubUrl: "",
+      githubUrl: "https://github.com/PratikshaDeshmukh015/Spam_Email_Classification",
       liveUrl: "",
       previewType: "spam"
     }
