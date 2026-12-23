@@ -41,7 +41,7 @@ window.PORTFOLIO_CONFIG = {
       "I enjoy building practical full-stack applications—like date-validated booking engines and resource management systems—while continuously sharpening my backend architecture and algorithmic thinking."
     ],
     highlights: [
-      { value: "8.3 / 10", label: "B.Tech CSE CGPA" },
+      { value: "7.42 / 10", label: "B.Tech CSE CGPA" },
       { value: "3", label: "Featured Full-Stack & ML Projects" },
       { value: "Java + React", label: "Core Full-Stack Focus" },
       { value: "MySQL", label: "Relational Data Modeling" }
@@ -179,8 +179,8 @@ window.PORTFOLIO_CONFIG = {
       period: "Passing Year: Add in config.js",
       degree: "Bachelor of Technology (B.Tech)",
       field: "Computer Science and Engineering",
-      institution: "Symbiosis Skills and Professional University",
-      grade: "CGPA: 8.3 / 10",
+      institution: "Dr Babasaheb Ambedkar Technology & University lonere",
+      grade: "CGPA: 7.42 / 10",
       details: [
         "Focused on Core Java, Spring Boot backend engineering, relational databases (MySQL), and full-stack web architecture.",
         "Applied academic CS fundamentals across full-stack Java, web, and machine learning projects."

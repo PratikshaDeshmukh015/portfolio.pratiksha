@@ -329,7 +329,6 @@
         <div class="mockup-window" aria-label="Farm House Booking System interface preview">
           <div class="mockup-bar">
             <div class="mockup-dots"><span></span><span></span><span></span></div>
-            <span class="mockup-tag">POST /api/bookings/check-slot</span>
           </div>
           <div class="mockup-body">
             <div class="mockup-row"><span>Greenwood Villa · Check-in Date</span><span class="mockup-pill-ok">Available ✓</span></div>
@@ -344,7 +343,6 @@
         <div class="mockup-window" aria-label="Blood Bank Management System interface preview">
           <div class="mockup-bar">
             <div class="mockup-dots"><span></span><span></span><span></span></div>
-            <span class="mockup-tag">GET /api/donors?group=O-</span>
           </div>
           <div class="mockup-body">
             <div class="mockup-blood-grid">
@@ -362,7 +360,6 @@
       <div class="mockup-window" aria-label="Spam Email Detection System interface preview">
         <div class="mockup-bar">
           <div class="mockup-dots"><span></span><span></span><span></span></div>
-          <span class="mockup-tag">TF-IDF + MultinomialNB</span>
         </div>
         <div class="mockup-body">
           <div class="mockup-row"><span>Vectorization</span><span>TF-IDF Features</span></div>
@@ -702,6 +699,7 @@
           email,
           _replyto: email,
           _subject: subject || `New Portfolio Message from ${fullName}`,
+          _template: "table",
           ...(subject ? { subject } : {}),
           message
         };
